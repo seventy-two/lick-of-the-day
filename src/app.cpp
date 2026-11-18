@@ -22,9 +22,9 @@ struct Palette {
     ImVec4 bg, card, border, text, muted, accent, hover, frame, accentText;
 };
 const Palette kDark = {hex(0x15171C), hex(0x1E2128), hex(0x2B2F38), hex(0xE6E8EC), hex(0x8C929D),
-                       hex(0x5AA8FF), hex(0x30353F), hex(0x262A33), hex(0xFFFFFF)};
+                       hex(0xA78BFA), hex(0x30353F), hex(0x262A33), hex(0xFFFFFF)};
 const Palette kLight = {hex(0xF2F3F5), hex(0xFFFFFF), hex(0xD5D9DF), hex(0x1F2328), hex(0x656D76),
-                        hex(0x0969DA), hex(0xE4E7EB), hex(0xEEF0F3), hex(0xFFFFFF)};
+                        hex(0x8250DF), hex(0xE4E7EB), hex(0xEEF0F3), hex(0xFFFFFF)};
 const Palette* pal = &kDark;
 
 ImU32 col(const ImVec4& v, float a = 1) { return ImGui::ColorConvertFloat4ToU32(ImVec4(v.x, v.y, v.z, v.w * a)); }
