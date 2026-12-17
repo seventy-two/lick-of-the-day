@@ -839,14 +839,14 @@ void App::drawInfo(float width, float height) {
     ImGui::EndDisabled();
     ImGui::BeginDisabled(!lick_);
     place(openLabel);
-    if (link(openLabel, false, "Open the tab at this lick in Fretwork (or whatever opens Guitar Pro files)") && lick_) {
+    if (link(openLabel, false, "Open the tab at this lick in Shredline (or whatever opens Guitar Pro files)") && lick_) {
         const SavedLick& l = lick_->lick;
         std::wstring w = std::filesystem::u8path(l.path).wstring();
-        // Fretwork, if it's installed, opens at the lick's bars, looping,
+        // Shredline, if it's installed, opens at the lick's bars, looping,
         // on its track.
         wchar_t local[MAX_PATH];
         DWORD n = GetEnvironmentVariableW(L"LOCALAPPDATA", local, MAX_PATH);
-        std::wstring fw = n ? std::wstring(local) + L"\\Programs\\fretwork\\fretwork.exe" : L"";
+        std::wstring fw = n ? std::wstring(local) + L"\\Programs\\shredline\\shredline.exe" : L"";
         if (!fw.empty() && GetFileAttributesW(fw.c_str()) != INVALID_FILE_ATTRIBUTES) {
             std::wstring args = L"--bar " + std::to_wstring(l.startBar + 1) + L" --loop " + std::to_wstring(l.startBar + 1) + L"-" +
                                 std::to_wstring(l.startBar + l.bars) + L" --track " + std::to_wstring(l.track + 1) + L" \"" + w + L"\"";
